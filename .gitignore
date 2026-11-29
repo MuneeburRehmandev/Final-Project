@@ -11,7 +11,7 @@ cmake-build-*/
 .idea/
 
 #whatever i want custom files to ignore
-*.txt
 *.log
 temp/
 test.cpp
+testtest
