@@ -14,4 +14,4 @@ cmake-build-*/
 *.txt
 *.log
 temp/
-random_file.cpp
+test.cpp
