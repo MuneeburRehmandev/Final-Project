@@ -4,11 +4,14 @@
 #include "Module1.h" // to use module 1 functions
 #include "Module2.h" // to use module 2 functions
 #include "Module3.h" // module 3 functions
+#include "Module4.h"
+#include "Module5.h"
+#include "Module6.h"
 using namespace std;
 const int MAX_WORDS=1000;
 const int MAX_TRIES=6;
 int main() {
-    Readme(); // readme for rules
+    Readme(); // readme for rules of game at beginning
     string inputword; // for word input
     string randomword; //random word to test
     int wordsloaded=0; // number of words loaded from words file
@@ -22,16 +25,22 @@ int main() {
         switch (choice) {
             case 1: {
                 int i=0;
+                box grids;
+                int status[5]{};
+                newtable(grids);
+                box grid;
                 randomword=getRandomWord(dictionary, wordsloaded);
                 while (i<MAX_TRIES){
                     if (iswordvalid(inputword)) {
                         if (doeswordexistindic(dictionary, wordsloaded, inputword)) {
-                                i++;
+                            wordinsidegrid(grids,i, inputword, status);
+                            i++;
                             }
                         }
                         else {
                             cout << "Word doesnt exist in dictionary" << endl;
                         }
+                        displayingrid(grids);
                     }
                 }
             break;
