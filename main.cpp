@@ -7,10 +7,24 @@
 #include "Module4.h"
 #include "Module5.h"
 #include "Module6.h"
+#ifdef _WIN32 //Asked AI to fix the problem for ANSII colors cuz windows ignores ANSII by default and prints gibrish, so this fixes it.. by enabling ANSII  characters
+#include <windows.h>
+void enableANSI() {
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    DWORD dwMode = 0;
+    GetConsoleMode(hOut, &dwMode);
+    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+    SetConsoleMode(hOut, dwMode);
+}
+#else
+void enableANSI() {}
+#endif
+
 using namespace std;
 const int MAX_WORDS=1000;
 const int MAX_TRIES=6;
 int main() {
+    enableANSI();
     Readme(); // readme for rules of game at beginning
     string inputword; // for word input
     string randomword; //random word to test
