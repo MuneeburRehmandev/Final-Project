@@ -42,17 +42,20 @@ int main() {
             case 1: {
                 int i=0;
                 box grids;
-                int status[5]{};
                 newtable(grids);
-                box grid;
                 randomword=getRandomWord(dictionary, wordsloaded);
                 while (i<MAX_TRIES){
+                    int status[5]{};
                     if (iswordvalid(inputword)) {
                         if (doeswordexistindic(dictionary, wordsloaded, inputword)) {
-                            colour(inputword, randomword, status);
+                            if (colour(inputword, randomword, status)) {
+                                wordinsidegrid(grids,i, inputword, status);
+                                displayingrid(grids);
+                                cout << "Correct! The word was " << randomword << endl;
+                                break;
+                            }
                             wordinsidegrid(grids,i, inputword, status);
                             i++;
-                            }
                         }
                         else {
                             cout << "Word doesnt exist in dictionary" << endl;
@@ -60,18 +63,19 @@ int main() {
                         displayingrid(grids);
                     }
                 }
-            break;
-            case 2: {
-
             }
-            break;
-            case 3: {
-
-            }
-            break;
-            case 0: {
                 break;
+                case 2: {
+
+                }
+                break;
+                case 3: {
+
+                }
+                break;
+                case 0: {
+                    break;
+                }
             }
         }
     }
-}

@@ -27,7 +27,6 @@ string getRandomWord(string arrw[],int count) {
    if (count==0) {
        return"";
    }
-    srand(time(0));
     int randomIndex=rand() % count;
     return arrw[randomIndex];
 

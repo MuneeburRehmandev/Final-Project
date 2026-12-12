@@ -1,7 +1,7 @@
 #include <iostream>
 #include "Module4.h"
 using namespace std;
-void colour(string inputword, string randomword,int status[]) {
+bool colour(string inputword, string randomword,int status[]) {
     bool used[5]={false};
     for (int i=0;i<5;i++) {
         if (inputword[i]==randomword[i]) {
@@ -30,6 +30,10 @@ void colour(string inputword, string randomword,int status[]) {
         }
 
     }
-
-
+    for (int m=0; m<5; m++) {
+        if (status[m]!=3) {
+            return false;
+        }
+    }
+    return true;
 }
