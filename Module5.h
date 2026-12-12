@@ -12,5 +12,4 @@ struct box { // this is actual grid which contains the words to be displayed on 
 };
 void wordinsidegrid(box &gamebox, int row,  const string &guess, const int status[]); // takes word from user input variable to grid and gives colour according to its status
 void newtable(box &gamebox); // creates grid and assigns underscore to each box
-
 void displayingrid(const box &gamebox); // displays whole grid on screen 

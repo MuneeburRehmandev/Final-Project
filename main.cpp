@@ -13,7 +13,6 @@ void enableANSI() {}
 #endif
 
 #include <iostream>
-#include <cctype>
 #include <string>
 #include "Module1.h" // to use module 1 functions
 #include "Module2.h" // to use module 2 functions
@@ -23,7 +22,7 @@ void enableANSI() {}
 #include "Module6.h"
 
 using namespace std;
-const int MAX_WORDS=1000;
+const int MAX_WORDS=2500;
 const int MAX_TRIES=6;
 int main() {
     enableANSI();
@@ -61,16 +60,15 @@ int main() {
                             cout << "Word doesnt exist in dictionary" << endl;
                         }
                         displayingrid(grids);
+                        if (i==6) {
+                            cout << "Correct Word Was " << randomword << endl;
+                        }
                     }
                 }
             }
                 break;
                 case 2: {
-
-                }
-                break;
-                case 3: {
-
+                    
                 }
                 break;
                 case 0: {
