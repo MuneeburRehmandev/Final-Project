@@ -1,13 +1,5 @@
-#include <iostream>
-#include <cctype>
-#include <string>
-#include "Module1.h" // to use module 1 functions
-#include "Module2.h" // to use module 2 functions
-#include "Module3.h" // module 3 functions
-#include "Module4.h"
-#include "Module5.h"
-#include "Module6.h"
 #ifdef _WIN32 //Asked AI to fix the problem for ANSII colors cuz windows ignores ANSII by default and prints gibrish, so this fixes it.. by enabling ANSII  characters
+#define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 void enableANSI() {
     HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
@@ -19,6 +11,16 @@ void enableANSI() {
 #else
 void enableANSI() {}
 #endif
+
+#include <iostream>
+#include <cctype>
+#include <string>
+#include "Module1.h" // to use module 1 functions
+#include "Module2.h" // to use module 2 functions
+#include "Module3.h" // module 3 functions
+#include "Module4.h"
+#include "Module5.h"
+#include "Module6.h"
 
 using namespace std;
 const int MAX_WORDS=1000;
@@ -47,6 +49,7 @@ int main() {
                 while (i<MAX_TRIES){
                     if (iswordvalid(inputword)) {
                         if (doeswordexistindic(dictionary, wordsloaded, inputword)) {
+                            colour(inputword, randomword, status);
                             wordinsidegrid(grids,i, inputword, status);
                             i++;
                             }

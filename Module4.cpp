@@ -1,6 +1,5 @@
 #include <iostream>
 #include "Module4.h"
-#include <string>
 using namespace std;
 void colour(string inputword, string randomword,int status[]) {
     bool used[5]={false};
