@@ -40,7 +40,7 @@ Wordle is a 5-letter word guessing game played in the terminal. You have **6 att
 
 ### Command Line
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/MuneeburRehmandev/Final-Project/
 cd <repo-folder>
 cmake -B build
 cmake --build build
