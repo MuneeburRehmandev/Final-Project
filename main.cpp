@@ -14,6 +14,8 @@ void enableANSI() {}
 
 #include <iostream>
 #include <string>
+#include <ctime>
+#include <cstdlib>
 #include "Module1.h" // to use module 1 functions
 #include "Module2.h" // to use module 2 functions
 #include "Module3.h" // module 3 functions
