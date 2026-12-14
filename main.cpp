@@ -33,6 +33,13 @@ int main() {
     int choice=-1; // choice for menu
     string dictionary[MAX_WORDS];
     wordsloaded = readWords(dictionary, MAX_WORDS);
+
+    GameStats stats;
+    loadStats(stats);
+    bool won=true;
+    int guesses=0;
+
+
     srand(time(0));
     while (choice!=0) {
         mainmenu(); // main menu
@@ -65,9 +72,16 @@ int main() {
                         }
                     }
                 }
+
+                updateStats(stats,won,guesses);
+                saveGameHistory(won, guesses);
+
+
             }
                 break;
                 case 2: {
+                    displayStats(stats);
+
                     
                 }
                 break;
