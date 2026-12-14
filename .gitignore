@@ -14,4 +14,5 @@ cmake-build-*/
 *.log
 temp/
 test.cpp
-testtest
+test
+!Wordle.exe
