@@ -18,64 +18,31 @@ void initializeStats(GameStats &stats)
         stats.guessDistribution[i] = 0;
     }
 }
-void loadStats(GameStats &stats)
-{
-    ifstream file("stats.txt");
-
-
-    if (!file.is_open())
-    {
+void loadStats(GameStats &stats) {
+    ifstream file("stats.dat", ios::binary);
+    if (!file.is_open()) {
         initializeStats(stats);
         return;
     }
 
-    file >> stats.gamesPlayed;
-    file >> stats.gamesWon;
-    file >> stats.gamesLost;
-
-    file >> stats.currentStreak;
-    file >> stats.longestStreak;
-
-    for (int i = 0; i < MAX_GUESSES; i++)
-    {
-        file >> stats.guessDistribution[i];
-    }
-
-    // Handle an empty or incomplete file
-    if (file.fail())
-    {
+    file.read(reinterpret_cast<char*>(&stats), sizeof(GameStats));
+    if (file.fail()) {
         initializeStats(stats);
     }
-
     file.close();
 }
 
-
-
-void saveStats(const GameStats &stats)
-{
-    ofstream file("stats.txt");
-
-    if (!file.is_open())
-    {
+void saveStats(const GameStats &stats) {
+    ofstream file("stats.dat", ios::binary);
+    if (!file.is_open()) {
         cout << "Error: Could not save statistics." << endl;
         return;
     }
 
-    file << stats.gamesPlayed << endl;
-    file << stats.gamesWon << endl;
-    file << stats.gamesLost << endl;
-
-    file << stats.currentStreak << endl;
-    file << stats.longestStreak << endl;
-
-    for (int i = 0; i < MAX_GUESSES; i++)
-    {
-        file << stats.guessDistribution[i] << endl;
-    }
-
+    file.write(reinterpret_cast<const char*>(&stats), sizeof(GameStats));
     file.close();
 }
+
 
 void updateStats(GameStats &stats, bool won, int guesses)
 {

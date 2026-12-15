@@ -1,4 +1,4 @@
-#ifdef _WIN32 //Asked AI to fix the problem for ANSII colors cuz windows ignores ANSII by default and prints gibrish, so this fixes it.. by enabling ANSII  characters
+#ifdef _WIN32 // to enable ANSI escape codes on Windows console
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 void enableANSI() {
@@ -26,6 +26,12 @@ void enableANSI() {}
 using namespace std;
 const int MAX_WORDS=2500;
 const int MAX_TRIES=6;
+void clearScreen() {
+    cout << "\033[2J\033[H" << flush;
+} // for clearing screen
+
+
+
 int main() {
     enableANSI();
     Readme(); // readme for rules of game at beginning
@@ -38,17 +44,21 @@ int main() {
 
     GameStats stats;
     loadStats(stats);
-    bool won=true;
-    int guesses=0;
-
 
     srand(time(0));
     while (choice!=0) {
         mainmenu(); // main menu
-        cin >> choice;
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(1000, '\n');
+            choice = -1;
+            continue;
+        }
         switch (choice) {
             case 1: {
                 int i=0;
+                bool won=false;
+                int guesses=0;
                 box grids;
                 newtable(grids);
                 randomword=getRandomWord(dictionary, wordsloaded);
@@ -60,6 +70,8 @@ int main() {
                                 wordinsidegrid(grids,i, inputword, status);
                                 displayingrid(grids);
                                 cout << "Correct! The word was " << randomword << endl;
+                                won=true;
+                                guesses=i+1;
                                 break;
                             }
                             wordinsidegrid(grids,i, inputword, status);
@@ -68,28 +80,28 @@ int main() {
                         else {
                             cout << "Word doesnt exist in dictionary" << endl;
                         }
+                        clearScreen();
                         displayingrid(grids);
-                        if (i==6) {
+                        if (i==MAX_TRIES) {
                             cout << "Correct Word Was " << randomword << endl;
                         }
                     }
                 }
-
                 updateStats(stats,won,guesses);
                 saveGameHistory(won, guesses);
-
-
             }
                 break;
                 case 2: {
+                    clearScreen();
                     displayStats(stats);
-
-                    
                 }
                 break;
                 case 0: {
                     break;
                 }
+            default:
+                cout << "Invalid choice. Enter 1, 2, or 0." << endl;
+                break;
             }
         }
     }

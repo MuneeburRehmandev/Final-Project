@@ -16,3 +16,6 @@ temp/
 test.cpp
 test
 !Wordle.exe
+!words.txt
+stats.dat
+game_history.txt

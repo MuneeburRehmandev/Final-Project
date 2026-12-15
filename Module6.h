@@ -1,7 +1,7 @@
 #pragma once
 #include <string>
 using namespace std;
-const int MAX_GUESSES = 5;
+const int MAX_GUESSES = 6;
 struct GameStats
 {
     int gamesPlayed;
