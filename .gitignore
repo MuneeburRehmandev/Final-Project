@@ -1,21 +1,25 @@
-# Compiled C++ binaries and object files....
+# Compiled C++ binaries and object files
 *.o
 *.obj
 *.exe
 *.out
 a.out
+Wordle
+Final_Project
 
-# clion, and IDE folder...
+# IDEs and CMake build folders
 build/
 cmake-build-*/
 .idea/
+.vscode/
 
-#whatever i want custom files to ignore
+# Local runtime and test files
 *.log
 temp/
 test.cpp
 test
-!Wordle.exe
-!words.txt
 stats.dat
 game_history.txt
+
+# Keep final Windows executable trackable if placed in root
+!Wordle.exe
