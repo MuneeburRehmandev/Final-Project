@@ -24,7 +24,6 @@ const int MAX_TRIES=6;
 
 
 int main() {
-    // enableANSI();
     Readme(); // readme for rules of game at beginning
     string inputword; // for word input
     string randomword; //random word to test
@@ -53,11 +52,13 @@ int main() {
                 box grids;
                 newtable(grids);
                 randomword=getRandomWord(dictionary, wordsloaded);
+                clearscreen();
                 while (i<MAX_TRIES){
                     int status[5]{};
                     if (iswordvalid(inputword)) {
                         if (doeswordexistindic(dictionary, wordsloaded, inputword)) {
                             if (colour(inputword, randomword, status)) {
+                                clearscreen();
                                 wordinsidegrid(grids,i, inputword, status);
                                 displayingrid(grids);
                                 cout << "Correct! The word was " << randomword << endl;
@@ -65,13 +66,15 @@ int main() {
                                 guesses=i+1;
                                 break;
                             }
+                            clearscreen();
                             wordinsidegrid(grids,i, inputword, status);
                             i++;
+
                         }
                         else {
+                            clearscreen();
                             cout << "Word doesnt exist in dictionary" << endl;
                         }
-                        clearscreen();
                         displayingrid(grids);
                         if (i==MAX_TRIES) {
                             cout << "Correct Word Was " << randomword << endl;

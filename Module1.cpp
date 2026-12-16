@@ -34,7 +34,7 @@ void Readme() {
     const char* YELLOW = "\033[33m";
     const char* GREEN = "\033[32m";
     const char* RESET = "\033[0m"; // to reset next upcoming text colour to white or whatever
-    cout << "\"Wordle\" is five alphabets word guess game.\n\nColor Scheme:\n\n"<< RED << "RED"<<RESET<<": Alphabet doesnt include in word\n"<< YELLOW <<"Yellow"<<RESET<<": Alphabet exists inside actual word but isnt placed correctly\n"<< GREEN <<"Green"<<RESET<<": Alphabet is written in correct place.\n  " << RESET;
+    cout << "\"Wordle\" is five alphabets word guess game.\nYou have six tries and invalid inputs wont count.\n\nColor Scheme:\n\n"<< RED << "RED"<<RESET<<": Alphabet doesnt include in word\n"<< YELLOW <<"Yellow"<<RESET<<": Alphabet exists inside actual word but isnt placed correctly\n"<< GREEN <<"Green"<<RESET<<": Alphabet is written in correct place.\n" << RESET;
 }
 void mainmenu() {
     cout << "\n1. Play game\n2. View Streak\n0. Exit\n\nEnter: ";
