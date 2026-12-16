@@ -15,7 +15,7 @@ cmake-build-*/
 temp/
 test.cpp
 test
-!Wordle.exe
+Wordle.exe
 !words.txt
 stats.dat
 game_history.txt

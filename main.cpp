@@ -1,17 +1,3 @@
-#ifdef _WIN32 // to enable ANSI escape codes on Windows console
-#define WIN32_LEAN_AND_MEAN
-#include <windows.h>
-void enableANSI() {
-    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
-    DWORD dwMode = 0;
-    GetConsoleMode(hOut, &dwMode);
-    dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
-    SetConsoleMode(hOut, dwMode);
-}
-#else
-void enableANSI() {}
-#endif
-
 #include <iostream>
 #include <string>
 #include <ctime>
@@ -23,17 +9,22 @@ void enableANSI() {}
 #include "Module5.h"
 #include "Module6.h"
 
+void clearscreen() {
+#ifdef _WIN32
+    system("cls");
+#else
+    system("clear");
+#endif
+}
+
 using namespace std;
 const int MAX_WORDS=2500;
 const int MAX_TRIES=6;
-void clearScreen() {
-    cout << "\033[2J\033[H" << flush;
-} // for clearing screen
 
 
 
 int main() {
-    enableANSI();
+    // enableANSI();
     Readme(); // readme for rules of game at beginning
     string inputword; // for word input
     string randomword; //random word to test
@@ -80,7 +71,7 @@ int main() {
                         else {
                             cout << "Word doesnt exist in dictionary" << endl;
                         }
-                        clearScreen();
+                        clearscreen();
                         displayingrid(grids);
                         if (i==MAX_TRIES) {
                             cout << "Correct Word Was " << randomword << endl;
@@ -92,7 +83,7 @@ int main() {
             }
                 break;
                 case 2: {
-                    clearScreen();
+                    clearscreen();
                     displayStats(stats);
                 }
                 break;

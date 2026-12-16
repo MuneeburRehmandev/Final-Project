@@ -30,7 +30,7 @@ bool iswordvalid(string &inputword){
     }
 }
 void Readme() {
-    const char* RED = "\033[31m"; // ASCII codes for colours
+    const char* RED = "\033[31m"; // ASCII character codes for colours
     const char* YELLOW = "\033[33m";
     const char* GREEN = "\033[32m";
     const char* RESET = "\033[0m"; // to reset next upcoming text colour to white or whatever
